@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1.7
-FROM node:24-alpine@sha256:7d55d6023106f9c90ddf946e98fcbc979b53c2f5141e7b5b9fd3d115330e832a AS web-build
+# Static assets are the same on every architecture, so build them natively.
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:7d55d6023106f9c90ddf946e98fcbc979b53c2f5141e7b5b9fd3d115330e832a AS web-build
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --ignore-scripts
