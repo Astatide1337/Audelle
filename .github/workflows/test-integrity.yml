@@ -2,7 +2,7 @@ name: Test integrity
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   integrity:
-    uses: Astatide1337/Skills/.github/workflows/test-integrity.yml@05b772299bfefa5e4e0a227ef48f1f1a3045fa84
+    uses: Astatide1337/Skills/.github/workflows/test-integrity.yml@7c396cfef81816f180574081427aad7898d7bcaa
     with:
-      skills-ref: 05b772299bfefa5e4e0a227ef48f1f1a3045fa84
+      skills-ref: 7c396cfef81816f180574081427aad7898d7bcaa
       approvers: Astatide1337
